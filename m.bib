@@ -20,7 +20,7 @@
   doi = {10.1145/3062341.3062352}
 }
 
-@article{Margalit:2021,
+@article{Margalit:2021:POPL,
 	title        = {{Verifying Observational Robustness against a C11-Style Memory Model}},
 	author       = {Margalit, Roy and Lahav, Ori},
 	year         = 2021,
@@ -193,17 +193,7 @@ keywords = {Prediction, Deadlocks}
   doi     = {10.1145/3290382}
 }
 
-@article{MargalitLahav2021,
-  author  = {Roy Margalit and Ori Lahav},
-  title   = {Verifying Observational Robustness against a
-             C11-Style Memory Model},
-  journal = {Proceedings of the ACM on Programming Languages},
-  volume  = {5},
-  number  = {POPL},
-  articleno = {4},
-  year    = {2021},
-  doi     = {10.1145/3434285}
-}
+
 @inproceedings{Lahav:2016,
   author = {Ori Lahav and Nick Giannarakis and Viktor Vafeiadis},
   title = {Taming release-acquire consistency},
@@ -1582,26 +1572,6 @@ numpages = {29},
 keywords = {Weak Memory Models, Model Checking, Kleene Algebra with Tests}
 }
 
-@article{Margalit:2021:POPL,
-author = {Margalit, Roy and Lahav, Ori},
-title = {Verifying observational robustness against a c11-style memory model},
-year = {2021},
-issue_date = {January 2021},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {5},
-number = {POPL},
-url = {https://doi.org/10.1145/3434285},
-doi = {10.1145/3434285},
-abstract = {We study the problem of verifying the robustness of concurrent programs against a C11-style memory model that includes relaxed accesses and release/acquire accesses and fences, and show that this verification problem can be reduced to a standard reachability problem under sequential consistency. We further observe that existing robustness notions do not allow the verification of programs that use speculative reads as in the sequence lock mechanism, and introduce a novel "observational robustness" property that fills this gap. In turn, we show how to soundly check for observational robustness. We have implemented our method and applied it to several challenging concurrent algorithms, demonstrating the applicability of our approach. To the best of our knowledge, this is the first method for verifying robustness against a programming language concurrency model that includes relaxed accesses and release/acquire fences.},
-journal = {Proc. ACM Program. Lang.},
-month = jan,
-articleno = {4},
-numpages = {33},
-keywords = {weak memory models, shared-memory concurrency, robustness, C/C++11}
-}
-
-
 @article{10.1145/2544173.2509514,
 author = {Norris, Brian and Demsky, Brian},
 title = {CDSchecker: checking concurrent data structures written with C/C++ atomics},
@@ -1874,23 +1844,7 @@ doi = {https://doi.org/10.1016/0743-7315(92)90052-O}
   bibsource    = {dblp computer science bibliography, https://dblp.org}
 }
 
-@inproceedings{10.1145/1706299.1706303,
-author = {Atig, Mohamed Faouzi and Bouajjani, Ahmed and Burckhardt, Sebastian and Musuvathi, Madanlal},
-title = {On the verification problem for weak memory models},
-year = {2010},
-isbn = {9781605584799},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-url = {https://doi.org/10.1145/1706299.1706303},
-doi = {10.1145/1706299.1706303},
-abstract = {We address the verification problem of finite-state concurrent programs running under weak memory models. These models capture the reordering of program (read and write) operations done by modern multi-processor architectures for performance. The verification problem we study is crucial for the correctness of concurrency libraries and other performance-critical system services employing lock-free synchronization, as well as for the correctness of compiler backends that generate code targeted to run on such architectures.We consider in this paper combinations of three well-known program order relaxations. We consider first the "write to read" relaxation, which corresponds to the TSO (Total Store Ordering) model. This relaxation is used in most hardware architectures available today. Then, we consider models obtained by adding either (1) the "write to write" relaxation, leading to a model which is essentially PSO (Partial Store Ordering), or (2) the "read to read/write" relaxation, or (3) both of them, as it is done in the RMO (Relaxed Memory Ordering) model for instance.We define abstract operational models for these weak memory models based on state machines with (potentially unbounded) FIFO buffers, and we investigate the decidability of their reachability and their repeated reachability problems.We prove that the reachability problem is decidable for the TSO model, as well as for its extension with "write to write" relaxation (PSO). Furthermore, we prove that the reachability problem becomes undecidable when the "read to read/write" relaxation is added to either of these two memory models, and we give a condition under which this addition preserves the decidability of the reachability problem. We show also that the repeated reachability problem is undecidable for all the considered memory models.},
-booktitle = {Proceedings of the 37th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
-pages = {7–18},
-numpages = {12},
-keywords = {relaxed memory models, program verification, lossy channel systems, infinite state systems},
-location = {Madrid, Spain},
-series = {POPL '10}
-}
+
 
 @article{10.1145/1707801.1706303,
 author = {Atig, Mohamed Faouzi and Bouajjani, Ahmed and Burckhardt, Sebastian and Musuvathi, Madanlal},
@@ -1908,7 +1862,9 @@ journal = {SIGPLAN Not.},
 month = {jan},
 pages = {7–18},
 numpages = {12},
-keywords = {relaxed memory models, program verification, lossy channel systems, infinite state systems}
+keywords = {relaxed memory models, program verification, lossy channel systems, infinite state systems},
+location = {Madrid, Spain},
+series = {POPL '10}
 }
 
 @inproceedings{lihudak1986memory,

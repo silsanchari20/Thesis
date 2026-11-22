@@ -1,5 +1,5 @@
 
-The problem of consistency testing asks whether a given observed execution can be consistent with a particular memory model. The $\vm$ problem is an extension of the fundamental VSC-problem introduced by Gibbons and Korach  \cite{gibbons}. Later, Cantin et al.\cite{CantinLS05} proved that the problem remains NP-complete even with a single memory
+The problem of consistency testing asks whether a given observed execution can be consistent with a particular memory model. The $\vm$ problem is an extension of the fundamental VSC-problem introduced by Gibbons and Korach  \cite{Gibbons}. Later, Cantin et al.\cite{CantinLS05} proved that the problem remains NP-complete even with a single memory
 location (but with unboundedly many threads) which also implies NP-completness for all memory
 models that adhere to the “SC-per-location” property, such as  RA, SRA and Relaxed.  Charkraborty et al. \cite{ChakrabortyKMP24} asked 'how hard is weak-memory testing?' when the input parameters are bounded. They showed that the complexity of consistency testing for weak memory models including $\ramm$, $\sramm$ and $\wramm$ is NP-hard even when the syntactic parameters like number of threads, variables and values are fixed. The only thing that remained unbounded were the number of events. Does this tells us that there can never be any kind of parameterization?
 

@@ -190,12 +190,12 @@ S Krishna, Indian Institute of Technology, Bombay
 
 Modern hardware and compilers apply various optimizations (like instruction reordering, store buffering, etc.) to enhance performance. These optimizations can cause threads to observe writes to a shared memory location in an order that differs from the program order. \emph{Memory models} formalize the rules to constrain which values reads may observe, and allow the programmer to be aware of the memory behaviour. In this chapter we shall discuss the formalization of certain fragments of C-11 memory models.   The relevant models are `release-acquire' ($\ramm$), `weak release-acquire' ($\wramm$)~\cite{KLSV:popl18} and  `strong release-acquire' ($\sramm$)~\cite{Lahav:2022} and $\rlxmm$~\cite{Margalit:2021:POPL,Norris:2013:OOPSLA}. We shall also revisit sequential concistency and draw a comparison with the `weak' C11-memory models.
 
-We shall formally charaterize the behaviours of these memory models using axiomatic semantics \cite{Margalit:2021:POPL}\cite{Lahav2021}\cite{Tunc2023}. The next section provide relevant preleminaries for the formalization.
+We shall formally charaterize the behaviours of these memory models using axiomatic semantics  \cite{Tunc2023}. The next section provide relevant preleminaries for the formalization.
  
 \section{Preliminaries} 
 
 \input{raprelim.tex}
-
+%
 \chapter{Verifying Release-Acquire Consistency}\label{RA-ptime}
 \input{chap-vra.tex} 
 \input{ptime-ra.tex} 

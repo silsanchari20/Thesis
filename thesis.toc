@@ -1,0 +1,55 @@
+\contentsline {chapter}{Declaration}{i}{chapter*.1}%
+\contentsline {chapter}{Acknowledgements}{ii}{chapter*.2}%
+\contentsline {chapter}{Abstract}{iii}{chapter*.3}%
+\contentsline {chapter}{List of Publications}{iv}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}History of memory Models}{2}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Early works on shared memory multiprocessors}{2}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}How hardware optimization led to weaker behaviours}{3}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}How compiler optimization led to weaker behaviours}{7}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}History of Memory models for Distributed Systems}{10}{subsection.1.1.4}%
+\contentsline {section}{\numberline {1.2}Consistency Testing of Memory Models}{13}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Contributions of the thesis}{14}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Part A: Consistency Testing under Sequential Consistency}{14}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Part B: Consistency Testing under Weak Memory Models}{16}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}Organisation of the Thesis}{17}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Preliminaries}{19}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Concurrent Programming}{19}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Sequential Consistency}{21}{section.2.2}%
+\contentsline {chapter}{Part A}{24}{chapter*.19}%
+\contentsline {chapter}{\numberline {3}VSC$^\pi $ Verifying Sequential Consistency under fixed preemptions}{25}{chapter.3}%
+\contentsline {section}{\numberline {3.1}VSC under fixed preemptions}{25}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Results for Single Writer}{25}{subsection.3.1.1}%
+\contentsline {chapter}{\numberline {4}Hardness Results for VSC$^\pi $}{33}{chapter.4}%
+\contentsline {paragraph}{Notation.}{35}{section*.36}%
+\contentsline {section}{\numberline {4.1}Fine-grained Hardness under ETH for \textsc {3-Writer}}{35}{section.4.1}%
+\contentsline {section}{\numberline {4.2}NP-Hardness for \textsc {2-Writer}}{36}{section.4.2}%
+\contentsline {section}{\numberline {4.3}W[1]-hardness for VSC$^\pi $ when $\pi $ is an input parameter}{38}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Discussion}{42}{section.4.4}%
+\contentsline {chapter}{\numberline {5}VSC$^\pi $ for Acyclic Architectures}{43}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Algorithm}{43}{section.5.1}%
+\contentsline {chapter}{\centering Part B}{47}{chapter*.47}%
+\contentsline {chapter}{\numberline {6}Weak Memory Models}{48}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Preliminaries}{48}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Consistency Axioms}{49}{subsection.6.1.1}%
+\contentsline {chapter}{\numberline {7}Verifying Release-Acquire Consistency}{53}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Polynomial-time algorithm for \textsc {1-Writer}\ systems}{54}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Structural properties of \textsc {1-Writer}\ execution graphs}{54}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Algorithm}{56}{subsection.7.1.2}%
+\contentsline {section}{\numberline {7.2}Hardness for \textsc {1-Writer}\ systems}{60}{section.7.2}%
+\contentsline {chapter}{\numberline {8}Hardness Results for VRA}{63}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Fine-grained hardness for \textsc {3-Writer}\ systems}{64}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Hardness for \textsc {2-Writer}\ systems}{68}{subsection.8.1.1}%
+\contentsline {section}{\numberline {8.2}Discussion}{70}{section.8.2}%
+\contentsline {chapter}{\numberline {9}Verifying Relaxed Memory Model}{72}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Polynomial Time for \textsc {1-Writer}\ systems}{72}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Fine-grained hardness under $ETH$ for \textsc {3-Writer}\ systems}{76}{section.9.2}%
+\contentsline {section}{\numberline {9.3}NP-hardness for \textsc {2-Writer}\ systems}{80}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Discussion}{82}{section.9.4}%
+\contentsline {chapter}{\numberline {10}Verifying Causal Memory Models}{83}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Overview of Causal Consistency Models}{84}{section.10.1}%
+\contentsline {section}{\numberline {10.2} \textsc {1-Writer}\nobreakspace {} programs under Causal Memory}{85}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Fine-grained Hardness under ETH for \textsc {3-Writer}\nobreakspace {} systems}{86}{section.10.3}%
+\contentsline {section}{\numberline {10.4}NP-hardness for \textsc {2-Writer}\nobreakspace {} systems}{88}{section.10.4}%
+\contentsline {chapter}{\numberline {11}Discussions and Future Work}{90}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Conclusion}{90}{section.11.1}%

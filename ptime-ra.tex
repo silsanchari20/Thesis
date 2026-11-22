@@ -3,7 +3,7 @@
 
 We now consider programs where, for every variable, there is a single thread which writes to it. Any number of threads can read from a variable. An execution graph $\ex = \tuple{\E, \po, \rf, \mo}$ is said to be a \onewriter\ execution graph if for each memory location $x$, the entire set of its write events $\W_x$ belong to one thread. 
 
-\noindent \textbf{Overview of this section.} The fact that we work with \onewriter\ execution graphs simplifies several axioms of Table~\ref{table:ax:models-2}, allowing for  a polynomial-time procedure. Recall however that for sequential consistency, the \onewriter\ assumption offers no specific advantage and still yields a $\NP$-hard complexity~\cite{gibbons}. 
+\noindent \textbf{Overview of this section.} The fact that we work with \onewriter\ execution graphs simplifies several axioms of Table~\ref{table:ax:models-2}, allowing for  a polynomial-time procedure. Recall however that for sequential consistency, the \onewriter\ assumption offers no specific advantage and still yields a $\NP$-hard complexity~\cite{Gibbons}. 
 
 \noindent \textit{$\sramm$ and $\ramm$ reduce to $\wramm$.} Firstly, we note that consistency checking for the $\sramm$ and $\ramm$ memory models reduce to checking for $\wramm$ in \onewriter\ execution graphs (Lemma~\ref{lem:one-writer-reduces-to-wra}). Moreover, since all writes of a memory location lie in a single thread, the $\mo$ relation on writes gets fixed to the unique order that agrees with $\po$.  Therefore, the problem boils down to detecting if there is an $\rf$ that satisfies \emph{porf-acyclicity} and \emph{weak-read-coherence}, the two axioms needed for $\wramm$ consistency. So we focus on these two axioms for the rest of the section. 
 
