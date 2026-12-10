@@ -1,4 +1,4 @@
-This chapter contains all auxiliary definitions to intoduce  the problem of Verifying  Sequential Consistency as appeared in \cite{gibbons}. Particularly it introduces the problem of interest and the relevant theorems for Part A of the thesis. We later shall explore a variant of the VSC problem under weak memory models in Part B. 
+This chapter contains all auxiliary definitions to intoduce  the problem of Verifying  Sequential Consistency as appeared in \cite{Gibbons}. Particularly it introduces the problem of interest and the relevant theorems for Part A of the thesis. We later shall explore a variant of the VSC problem under weak memory models in Part B. 
 
 
 \section{Concurrent Programming}
@@ -237,12 +237,12 @@ architectures.
 
 \section{Sequential Consistency}
 
-The model has been first proposed by \cite{SC-Lamport78}. Under  sequentially consistent memory any write or read operations  involving the memory is immediately visible to all the processes of the program. Also, the execution of events in a thread sequence respects the program order ($\po$).
+The model has been first proposed by \cite{Lamport78}. Under  sequentially consistent memory any write or read operations  involving the memory is immediately visible to all the processes of the program. Also, the execution of events in a thread sequence respects the program order ($\po$).
 Any partial interleaving $\sigma$ is \emph{sequentially consistent} (SC) if for every $\rd(x, d)$ operation appearing in $\sigma$, there is a preceding $\wt(x, d)$ in $\sigma$ with no other writes conflicting with $\rd(x, d)$ in between. Alternatively, in any interleaving, each read observes the value of the last write (in this interleaving) made to the memory location.  
 
 \paragraph*{Verifying Sequential Consistency} Any memory model is  implemented via hardware or software protocols. As the correctness of concurrent  programs depends on the chosen memory model, a faithful implementation of memory models is essential. 
- Gibbons and Korach~\cite{gibbons} in  \emph{testing shared memories},  presents a way to test whether an observed execution of a multi-threaded program \emph{is consistent with} the (rules of the) underlying memory model. The work by Gibbons and Korach is on SC. 
-Let us recall the probem of verifying sequential consistency (VSC) as given in \cite{gibbons}
+ Gibbons and Korach~\cite{Gibbons} in  \emph{testing shared memories},  presents a way to test whether an observed execution of a multi-threaded program \emph{is consistent with} the (rules of the) underlying memory model. The work by Gibbons and Korach is on SC. 
+Let us recall the probem of verifying sequential consistency (VSC) as given in \cite{Gibbons}
 
 \begin{center}
   \fbox{%
@@ -263,7 +263,7 @@ Let us recall the probem of verifying sequential consistency (VSC) as given in \
 
 The set of sequences $\thread_1, \dots, \thread_k$ forms our observed execution. A ``Yes'' answer to the question above indicates that the observed execution admits an SC behaviour, while a ``No'' answer shows the memory implementation can violate sequential consistency.
 
-Gibbons and Korach~\cite{gibbons} established that the VSC problem is $\NP$-complete. It seems exhaustively exploring all exponentially many possible interleavings is unavoidable. Naturally one might try to find some tractable fragmant of the VSC-problem by bounding other parameters of the program like threads or variables. But the problem still remained hard (see Table 1 of [\cite{gibbons}]).
+Gibbons and Korach~\cite{Gibbons} established that the VSC problem is $\NP$-complete. It seems exhaustively exploring all exponentially many possible interleavings is unavoidable. Naturally one might try to find some tractable fragmant of the VSC-problem by bounding other parameters of the program like threads or variables. But the problem still remained hard (see Table 1 of [\cite{Gibbons}]).
 
 In Part A of this thesis we have studied the problem by restricting the number of preemtions to be allowed in an interleaving. A preemption occurs when the control switches from one  process to another process without completely executing  the former process. The following definition would make the concept clear. 
 
@@ -321,7 +321,7 @@ But why shall we bound preemptions?
 
 Empirical evidence showed that several bugs in multithreaded programs can be caught with very
 few preemptions  \cite{QadeerMusuvati}\cite{DBLP:conf/tacas/QadeerR05}   which has resulted in the study of DPOR methods geared
-towards finding interleavings with bounded preemptions \cite{vafaedis}.  
+towards finding interleavings with bounded preemptions \cite{Viktor-Buster-23}.  
 
 With this motivation let us define the following variation of VSC-problem $\pi$.
 
