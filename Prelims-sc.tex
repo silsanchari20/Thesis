@@ -1,11 +1,11 @@
-This chapter contains all auxiliary definitions to intoduce  the problem of Verifying  Sequential Consistency as appeared in \cite{Gibbons}. Particularly it introduces the problem of interest and the relevant theorems for Part A of the thesis. We later shall explore a variant of the VSC problem under weak memory models in Part B. 
+This chapter contains all auxiliary definitions to introduce  the problem of Verifying  Sequential Consistency (VSC) as stated in \cite{Gibbons}. In particular, it introduces our problem of interest and the relevant theorems for Part A of the thesis. We shall later explore a variant of the VSC problem under weak memory models in Part B. 
 
 
-\section{Concurrent Programming}
+\section{Concurrent programs}
 
-We will fix a finite set $\varset$ of variables (also called memory locations) and a finite value set $\valset$ representing the domain of the variables. There are two kinds of \emph{memory operations}: reading value $d$ on variable $x$, denoted succinctly as $\rd(x, d)$, and writing value $d$ on variable $x$, denoted as $\wt(x, d)$. Let $\opset$ denote the set of memory operations. Since $\varset$ and $\valset$ are finite, $\Sigma$ is finite, and can be seen as a finite alphabet. We make use of standard notations $\Sigma^*$ (resp. $\Sigma^+$) to denote the set of words (resp. non-empty words) from the alphabet $\Sigma$. 
+We will fix a finite set $\varset$ of variables (also called \emph{memory locations}) and a finite value set $\valset$ representing the domain of the variables. There are two kinds of \emph{memory operations}: reading value $d$ on variable $x$, denoted succinctly as $\rd(x, d)$, and writing value $d$ on variable $x$, denoted as $\wt(x, d)$. Let $\opset$ denote the set of memory operations. Since $\varset$ and $\valset$ are finite, $\Sigma$ is finite, and can be seen as a finite alphabet. We make use of standard notations $\Sigma^*$ (resp. $\Sigma^+$) to denote the set of words (resp. non-empty words) from the alphabet $\Sigma$. 
 
-\noindent{\bf{Threads}} A \emph{thread} $\thread$ is a finite (non-empty) sequence of memory operations. In order to distinguish between memory operations appearing in different threads, we equip threads with a unique identifier. Throughout, we assume there are $k$ threads, for some $k \in \nats$, and each thread has an identifier in $\{1, 2, \dots, k\}$. Hence, a thread with identifier $i$ can be seen as a word in $(\{i\} \times \Sigma)^+$. An example of a thread with identifier $2$ would be: 
+\noindent{\bf{Threads}} A \emph{thread} $\thread$ is a finite (non-empty) sequence of memory operations. In order to distinguish between memory operations appearing in different threads, we equip threads with a unique identifier. Throughout this chapter, we assume there are $k$ threads, for some $k \in \nats$, and each thread has an identifier in $\{1, 2, \dots, k\}$. Hence, a thread with identifier $i$ can be seen as a word in $(\{i\} \times \Sigma)^+$. An example of a thread with identifier $2$ would be: 
 \begin{align*}
 (2: \wt(x, 4)) (2: \rd(y, 3)) (2: \rd(x, 1))
 \end{align*}
@@ -13,8 +13,9 @@ where $x, y \in \varset$ and $4, 3, 1 \in \valset$. For convenience of expositio
 
 \smallskip 
 
-\noindent{\bf{Concurrent Programs}} A \emph{concurrent program} $\program$ is given by a set of threads $\thread_1, \dots, \thread_k$, with $\thread_i$ having identifier $i$. Let $\eventset$ be the set of all events appearing in $\prog$.  There is a natural \emph{program order} $\po$ induced on $\eventset$: for $e_1, e_2 \in \eventset$, we say $e_1~\po~e_2$ if $e_1, e_2$ belong to the same thread, and $e_1$ immediately precedes $e_2$ in the thread sequence. An \emph{interleaving} $\inter$ of $\program$ is an enumeration of $\eventset$ such that the program order is maintained. A \emph{partial interleaving} is an interleaving of some subset of $\eventset$. Any interleaving is also a partial interleaving.
+\noindent{\bf{Concurrent Programs}} A \emph{concurrent program} $\program$ is given by a set of threads $\thread_1, \dots, \thread_k$, with $\thread_i$ having identifier $i$. Let $\eventset$ be the set of all events appearing in $\program$.  There is a natural \emph{program order} $\po$ induced on $\eventset$: for $e_1, e_2 \in \eventset$, we say $e_1~\po~e_2$ if $e_1, e_2$ belong to the same thread, and $e_1$ immediately precedes $e_2$ in the thread sequence. An \emph{interleaving} $\inter$ of $\program$ is an enumeration of $\eventset$ such that the program order is maintained. A \emph{partial interleaving} is an interleaving of some subset of $\eventset$. Any interleaving is also a partial interleaving.
 
+\textcolor{blue}{Refer to the figure as an example of a concurrent program}
 
 \smallskip 
 
@@ -23,7 +24,9 @@ and $d \neq d'$.
 
 \smallskip
 
-\noindent{\bf{Architecture  Topology}} We will define this as given by Chalupa et al. \cite{Data-centricDPOR} Let $\mathcal{G}(V,E)$ be a graph induced by a program $\prog$ such that $V=\{\thread\mid \thread \text{ is a threads of }\prog\}$ and $E=\{(\thread_1,\thread_2)\mid \thread_1,\thread_2 \text{ are two threads of }\prog \text{ and they access a common variable in } \varset \}$. We call $\mathcal{G}$ the communication graph of $\prog$. A program has an acyclic architecture if $\mathcal{G}$ is acyclic. Figure~\ref{fig:acyclic} shows the differentiation between acyclic and non-acyclic architectures.  Examples of acyclic architecture includes all architectures with two processes, star architectures, pipelines, tree-like and hierarchical
+\textcolor{blue}{I am not sure if the definition of acyclic topology should come here. It can move to the chapter that discusses acyclic topology. Also, here you say $\prog$ for program, whereas it is $\program$ before.}
+
+\noindent{\bf{Architecture  Topology}} We will define this as given by Chalupa et al. \cite{Data-centricDPOR}. Let $\mathcal{G}(V,E)$ be a graph induced by a program $\prog$ such that $V=\{\thread\mid \thread \text{ is a thread of }\prog\}$ and $E=\{(\thread_1,\thread_2)\mid \thread_1,\thread_2 \text{ are two threads of }\prog \text{ and they access a common variable in } \varset \}$. We call $\mathcal{G}$ the communication graph of $\prog$. A program has an acyclic architecture if $\mathcal{G}$ is acyclic. Figure~\ref{fig:acyclic} shows the differentiation between acyclic and non-acyclic architectures.  Examples of acyclic architecture includes all programs over two processes, star architectures, pipelines, tree-like and hierarchical
 architectures.
 
 \begin{figure*}[t]
