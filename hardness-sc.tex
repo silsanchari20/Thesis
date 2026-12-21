@@ -28,16 +28,16 @@ Our goal in this chapter is to investigate what happens when we perturb these re
 
 We shall discuss the complexity results when multiple writer programs are involved and what happens when $\pp$ is an input parameter. 
 
-\paragraph*{Multiple writers, fixed $\pp$.} When multiple writers are allowed, \vscp\ becomes $\np$-complete, even with \twowriter\ programs (Theorem~\ref{th:NPhardness}). Furthermore, under the Exponential-Time-Hypothesis~\cite{ImpagliazzoPZ01}, we prove that VSC$^\pp$ cannot have a $2^{o(k)} \cdot n^{\mathcal{O}(1)}$ algorithm, even for $0$ preemptions and \threewriter\ programs (Theorem~\ref{th:Finegrained}). Contrast this with \onewriter\ where the exponent on $k$ was a constant $1$, thanks to the conflict analysis. Our hardness results therefore give strong evidence that the presence of multiple writers may introduce an unavoidable exponential on the number of threads $k$. 
+\paragraph*{Multiple writers, fixed $\pp$.} When multiple writers are allowed, \vscp\ becomes $\np$-complete, even with \twowriter\ programs (Theorem~\ref{th:NPhardness}). \textcolor{blue}{The next part needs to change.} Furthermore, under the Exponential-Time-Hypothesis~\cite{ImpagliazzoPZ01}, we prove that VSC$^\pp$ cannot have a $2^{o(k)} \cdot n^{\mathcal{O}(1)}$ algorithm, even for $0$ preemptions and \threewriter\ programs (Theorem~\ref{th:Finegrained}). Contrast this with \onewriter\ where the exponent on $k$ was a constant $1$, thanks to the conflict analysis. Our hardness results therefore give strong evidence that the presence of multiple writers may introduce an unavoidable exponential on the number of threads $k$. 
 
-\paragraph*{One writer, $\pp$ not fixed.} Now, if we continue with \onewriter\ but assume that $\pp$ is also part of the instance input, then Theorem~4.3 of \cite{Gibbons} shows $\NP$-completeness. In their proof, an instance of 3-CNF-SAT with $k$ variables and $m$ clauses is reduced to a \onewriter\ program, where $\pp$ can be taken to be $\mathcal{O}(m + k)$. This is sufficient to prove $\NP$-hardness, when $\pp$ is not fixed. This hardness result provides evidence that having either $n^\pp$ or $k^\pp$ or some exponential function with $\pp$ could be unavoidable -- in our algorithm for Section~\ref{sec:one-writer}, we have $n^\pp$ and $\pp!$ in the running time. 
+\paragraph*{One writer, $\pp$ not fixed.} Now, if we continue with \onewriter\ but assume that $\pp$ is also part of the instance input, then Theorem~4.3 of \cite{Gibbons} shows $\NP$-completeness. In their proof, an instance of 3-CNF-SAT with $k$ variables and $m$ clauses is reduced to a \onewriter\ program, where $\pp$ can be taken to be $\mathcal{O}(m + k)$. This is sufficient to prove $\NP$-hardness, when $\pp$ is not fixed. This hardness result provides evidence that having either $n^\pp$ or $k^\pp$ or some exponential function with $\pp$ could be unavoidable -- in our algorithm for Section~\ref{sec:one-writer}, we have $n^\pp$ and $\pp!$ in the running time. \textcolor{blue}{Broken reference}
 
 \paragraph*{Multiple writers, $\pp$ not fixed.} Finally, when we consider multiple writers, and do not fix $\pp$, we show W[1]-hardness (Section~\ref{sec:w1-hard}). W[1] is a complexity class studied in parameterized complexity, which intuitively provides evidence that we cannot have an algorithm with running time $f(\pp) \cdot (k + n)^{\mathcal{O}(1)}$ for our problem when multiple writers are allowed. In other words, we cannot separate out the influence of $\pp$ from $n$ and $k$. In contrast, consider the standard \emph{vertex cover} problem for graphs: given a graph of size $n$ is there a vertex cover of size $\le k$? This is an $\NP$-complete problem, but it has an algorithm of the form $f(k) \cdot n^{\mathcal{O}(1)}$ and hence is called fixed-parameter-tractable (FPT). On the other hand, deciding whether a graph of size $n$ has an \emph{independent set} of size $\ge k$ is known to be W[1]-hard (hence unlikely to be FPT). In Section~\ref{sec:w1-hard}, we reduce the independent set problem to our VSC problem, where the $k$ of the independent set translates to the $\pp$ of our VSC problem. We refer the reader to~\cite{DowneyFellows1999} for an exposition of parameterized complexity classes.
 
-We divide the chapter into three sections. In the firts  begin by showing hardness result for \twowriter{}. The following section gives a lower bound result for \threewriter{} programs assuming ETH. In the last section of this chapter we shall show how the complexity of VSC$^\pp$ becomes \textsc{W[1]}-hard when $\pp$ is a parameter of the problem and not fixed. The results from this chapter are the following
+We divide the chapter into three sections. In the first we  begin by showing the hardness result for \twowriter{}. The following section gives a lower bound result for \threewriter{} programs assuming ETH. In the last section of this chapter we shall show how the complexity of VSC$^\pp$ becomes \textsc{W[1]}-hard when $\pp$ is a parameter of the problem and not fixed. The results from this chapter are the following
 
 \begin{restatable}{theorem}{scFinegrained}\label{th:Finegrained}
-Under ETH, there is no $2^{o(k)} \cdot n^{\mathcal{O}(1)}$ algorithm for \vscp where $k$ is the number of threads, $n$ is the total number of operations.
+Under ETH, there is no $2^{o(k)} \cdot n^{\mathcal{O}(1)}$ algorithm for \vscp\ where $k$ is the number of threads, $n$ is the total number of operations.
 
 The result holds even when the input instance is a \threewriter\ program.
 \end{restatable}
@@ -52,7 +52,7 @@ When $\pp$ is not fixed, and is treated as a parameter in the input, the \vscp\ 
 We now move on to present the hardness results. Firstly, we note that \vscp\ is in $\NP$, since we can guess an interleaving and check sequential consistency and the preemption bound $\pp$ in linear time. 
 We present two hardness results for the case of fixed $\pp$. To show hardness, we provide reductions from 3-CNF-SAT. Given a Boolean formula $\varphi$ over variables $x_1, \dots, x_k$ and clauses $C_1, \dots, C_m$, where each clause is a disjunction of three literals, we ask whether $\varphi$ admits a satisfying assignment. We will start with the reduction to \threewriter\ systems and then adapt the reduction to \twowriter\ systems. The constructions for both the reductions are adapted from Theorem 2.1 of~\cite{Gibbons}. Let us first recall the Exponential Time Hypothesis that we make use of, to deduce a conditional lower bound.
 
-
+\textcolor{blue}{These parts should now change.}
 
 \textbf{Exponential Time Hypothesis (ETH).}~\cite{ImpagliazzoPZ01}
 There is no $2^{o(k)}\cdot (k+m)^{\mathcal{O}(1)}$ algorithm for 3-CNF-SAT, where $k$ is the number of variables and $m$ is the number of clauses.
@@ -60,6 +60,8 @@ There is no $2^{o(k)}\cdot (k+m)^{\mathcal{O}(1)}$ algorithm for 3-CNF-SAT, wher
 
 
 For the reduction to $\threewriter$, we construct a concurrent program consisting of $\mathcal{O}(k)$ threads, i.e., linear in the number of variables of the 3-CNF-SAT instance, and no dependence on the number of clauses $m$. This yields a parameterized reduction and implies the desired conditional lower bound under ETH. In contrast, the reduction to $\twowriter$ uses $\mathcal{O}(k+m)$ threads and is therefore, not a parameterized reduction. Sections~\ref{sec:finegrained} and~\ref{sec:np} describe these reductions in detail.
+
+\textcolor{blue}{Repetitive text below. There is a definition of 3-CNF-SAT above already.}
 
 \paragraph{Notation.}
 Let $\varphi$ be a 3-CNF formula over variables $x_1, \dots, x_k$ and clauses $C_1, \dots, C_m$. Each clause $C_j$ consists of three literals $(\ell_j^1, \ell_j^2, \ell_j^3)$, where each literal is either a variable $x_i$ or its negation $\neg x_i$.
@@ -77,11 +79,14 @@ Note that for ease of presentation, we omit thread identifiers in events when th
 
 Given a 3-CNF-SAT instance $\varphi$ in $k$ variable and $m$ clauses, we  construct a \vscp~ instance $\program$ in $\mathcal{O}(k)$ threads and $\mathcal{O}(k+m)$ operations, in $\mathcal{O}(k + m)$ time, such that for every variable only three threads write to it. Therefore, a $2^{o(k)} \cdot n^{\mathcal{O}(1)}$ algorithm for \vscp\ would contradict ETH.
  
+\textcolor{blue}{The wrong theorem is stated here. Please be careful with such things :-)}
 \scFinegrained*
 
 
 Say $\varphi=C_1\land C_2\land \dots \land C_m$. 
 The construction for the reduction from $\varphi$, illustrated in Table~\ref{tab:reduction-threads-scmm} shows a program $\program_{\varphi}$ with $6k+1$ threads and $k+m+1$ variables. Variables $v_i, i=1,2,\dots,k$ correspond to $k$ variables of $\varphi$ while variables $c_i, i=1,2,\dots m$ correspond to the clauses. The variable $x$ is a guard to ensure all clause variables $c_i$ are set. Variable $x$ is written only once in $S_f$ while threads writing to $v_i$ are $S_i^0$ and $S_i^1$. Variable $c_i$ is written by $S_{x_i}$ if the clause $C_i$ contains $x$. If clause $C_i$ contains $\neg v_i$, then $c_i$ is written by $S_{\neg x_i}$. As a clause can have at most 3 literals in a 3-CNF-SAT instance, each $c_i$ will be written by at most 3 threads (hence we get a \threewriter\ program). We also pick $\pp$ to be $0$.
+
+\textcolor{blue}{In Table~\ref{tab:reduction-threads-scmm}, should $C_{x_i}$ be $C_i$?}
 
 \begin{table}[h]
     \caption{Threads in the reduction to \threewriter\ programs}
@@ -178,6 +183,7 @@ S_j = (j : \rd(c_j,1)) \cdot (j : \wt(d_j,1)).
 \]
 \item In the thread $S_f$, replace each $\rd(c_j,1)$ with $\rd(d_j,1)$.
 \end{itemize}
+\textcolor{blue}{In the second item, does it make sense to have identifier $j$ for $S_j$?}
 
 This results in the same outcome. Either clause $C_j$ is set to true due to the third literal (and hence $\wt(d_j, 1)$ happens), or if it needs to be true due to the first or second literal, then $S_j$ comes into effect and performs $\wt(d_j, 1)$.
 Let $\program_\varphi$ denote the resulting program. Note that due to the additional threads $S_j$, the total number of threads now also depends on $m$, the number of clauses. 
@@ -230,7 +236,7 @@ Thus, we have shown that the preemption-bounded consistency problem is $\NP$-har
 \section{W[1]-hardness for VSC$^\pp$ when $\pp$ is an input parameter}\label{sec:w1-hard}
 
 
-In parameterized complexity, W-hierarchy is a well-known concept. It helps organize parameterized problems according to their level of difficulty. One can refer to  \cite{DowneyFellows1999} for a clear understanding. As discussed earlier, it is believed that $\textsc{FPT} \neq W[1]$. One well known problem in the $W[1]$ class is the $k$-independent set problem.
+In parameterized complexity, the W-hierarchy is a well-known concept. \textcolor{blue}{We will need to add a good amount of preliminaries for this in Chapter 2} It helps organize parameterized problems according to their level of difficulty. One can refer to  \cite{DowneyFellows1999} for a clear understanding. As discussed earlier, it is believed that $\textsc{FPT} \neq W[1]$. One well known problem in the $W[1]$ class is the $k$-independent set problem.
 
 \textbf{$k$-independent set problem}: Let $G = (V,E)$ be a connected graph with vertex set $V$ and edge set $E$. The $k$-independent set problem asks if there exists a set of vertices $V_k \subseteq V$ of size $k$ such that no two vertices share a common edge.
 
@@ -239,7 +245,7 @@ We will use parameterized reduction to reduce an instance $(G, k)$ of the indepe
 \wonehardness*
 
 
-\paragraph*{Construction.} The program $\program_G$ is depicted in Table~\ref{tab:independent-set}. It has an $\Init$ thread, $k$ checker threads $\Checker_1, \Checker_2, \dots, \Checker_k$, and $k$ selector threads $\Sel_1, \Sel_2, \dots, \Sel_k$. There is a variable $y_e$ corresponding to each edge $e \in E$, variables $x_1, x_2, \dots, x_k$ to help pick $k$ vertices, and some book-keeping variables $s, p_0, \dots, p_k$. Figure \ref{fig:Example-w1} may  enhance the understanding of the the construction. The graph at the bottom right of the figure has three vertices \circl{1}, \circl{2} and \circl{3} with edges between \circl{1}, \circl{2} and \circl{2}, \circl{3}. The corresponding edge  varibles are $y_{12}$ and $y_{23}$. We have assumed $k=2$. Hence,  there are two selector threads $S_1$, $S_2$, two checker threads and two variables $x_1$ and $x_2$ to help select a vertex set of size 2 as discussed earlier.
+\paragraph*{Construction.} The program $\program_G$ is depicted in Table~\ref{tab:independent-set}. It has an $\Init$ thread, $k$ checker threads $\Checker_1, \Checker_2, \dots, \Checker_k$, and $k$ selector threads $\Sel_1, \Sel_2, \dots, \Sel_k$. There is a variable $y_e$ corresponding to each edge $e \in E$, variables $x_1, x_2, \dots, x_k$ to help pick $k$ vertices, and some book-keeping variables $s, p_0, \dots, p_k$. Figure \ref{fig:Example-w1} may  enhance the understanding of the construction. The graph at the bottom right of the figure has three vertices \circl{1}, \circl{2} and \circl{3} with edges between \circl{1}, \circl{2} and \circl{2}, \circl{3}. The corresponding edge  variables are $y_{12}$ and $y_{23}$. We have assumed $k=2$. Hence,  there are two selector threads $S_1$, $S_2$, two checker threads and two variables $x_1$ and $x_2$ to help select a vertex set of size 2 as discussed earlier.
 
 \input{exampleW1.tex}
 
@@ -267,7 +273,7 @@ $\wt(p_0, 1)$ & &   \\
 \end{table}
 
 The $\Init$ thread is self-explanatory from Table~\ref{tab:independent-set}. For the first $k-1$ checker threads $\Checker_j$ (with $1 \le j \le k-1$) the second operation is $\wt(s, 0)$ (depicted as $\wt(s,0)$ when $j \neq k$). These threads do not have a $\wt(s,1)$ instruction at all. For the last checker thread $\Checker_k$, there is no $\wt(s,0)$, and instead there is a $\wt(s, 1)$ right after $\rd(x_j, 0)$. 
-with three blocks each corresponding to the three vertices of the given graph
+with three blocks each corresponding to the three vertices of the given graph \textcolor{blue}{Missing text.}
 We now explain the selector threads. Each selector thread $\Sel_j$  
 has $|V|$ blocks of operations, one block for each $v \in V$. Taking $V = \{u_1, \dots, u_n\}$, the selector thread $\Sel_j$ can be seen as:
 \begin{align*}
@@ -291,8 +297,8 @@ The correctness of the construction is explained through the next two lemmas.
 If $G$ has an independent set of size $k$, there is an SC interleaving for $\program_G$ with $3k$ preemptions.
 \end{lemma}
 \begin{proof} 
-Suppose $G$ has an independent set $\{v_1, v_2, \dots, v_k\}$ of size $k$. Then $\program_G$ will have $k$ selector threads. 
-Consider an SC interleaving of $\program_G$. It begins with the execution of the $\Init$ thread. The checker and selector threads appear later. 
+Suppose $G$ has an independent set $\{v_1, v_2, \dots, v_k\}$ of size $k$. %Then $\program_G$ will have $k$ selector threads. 
+Consider the following SC interleaving of $\program_G$. It begins with the execution of the $\Init$ thread. The checker and selector threads appear later. 
 Notice two conflicting events: the $\Init$ thread has $\wt(x_j, 1)$ whereas $\Checker_j$ has a read $\rd(x_j, 0)$. Therefore, a $\wt(x_j, 0)$ has to appear somewhere in between. This can be provided by $\Sel_j$: for $\wt(x_j, 0)$ to be the last write between the conflicting events in $\Init$ and $\Checker_j$, a part of $\Sel_j$ ending at a $\wt(x_j,0)$ operation should appear in between. So, we say that $\Sel_j$ is ``inside'' some block corresponding to a vertex -- call this vertex $v_j$. Intuitively, we require every $\Sel_j$ to have executed upto a $\wt(x_j, 0)$, then wait for $\Checker_j$ to finish, and subequently execute the rest of $\Sel_j$ that starts with $\wt(x_j, 1)$. However, we cannot do this na\"ively. Suppose $\Sel_1$ executes upto $\wt(x_1,0)$ of $\BB^1_{v_1}$. Then at the start of this block, we have writes $\wt(y_e, 1)$ for all $e$ incident on $v_1$. This may disable the execution of $\Sel_2$ -- notice that the beginning of each block contains a read of the form $\rd(y_e, 0)$. Therefore we need to carefully reach to $\wt(x_j, 0)$ in each thread. We do this in phases. 
 
 \begin{figure}[h]
@@ -320,9 +326,10 @@ Notice two conflicting events: the $\Init$ thread has $\wt(x_j, 1)$ whereas $\Ch
 
 \begin{description}
 \item[Phase 0.] First execute $\Init$ completely.
-\item[Phase 1.] We make all the selector threads execute upto the beginning of some block (see preemption $1$ in Figure~\ref{fig:w1-illustration}), one after the other. For example if $v_1=u_m$, execute $\Sel_1$ execute from $\BB^1_{u_1}$ upto $\BB^1_{u_{m-1}}$. Since the end of each block ``resets'' $y_e$ to $0$ (through the $\wt(y_e, 0)$ instruction), such an execution is possible. This phase incurs $k$ preemptions. 
+\item[Phase 1.] We make all the selector threads execute upto the beginning of some block (see preemption $1$ in Figure~\ref{fig:w1-illustration}), one after the other. For example if $v_1=u_m$, execute $\Sel_1$ from $\BB^1_{u_1}$ upto $\BB^1_{u_{m-1}}$. Since the end of each block ``resets'' $y_e$ to $0$ (through the $\wt(y_e, 0)$ instruction), such an execution is possible. This phase incurs $k$ preemptions. 
 
 \item[Phase 2.] As a second step, we make every selector $Sel_j$  execute upto $\wt(x_j, 0)$, that is, between preemption points $1$ and $2$ in Figure~\ref{fig:w1-illustration}. The crucial point is that this phase of executions is possible only when the selectors have picked an independent set: on executing $\Sel_j$ upto preemption point $2$, all $y_e$ for edges $e$ incident on $v_j$ have been set to $j$, but since none of these edges is incident on a $v_i$ ($i \neq j$), the selector thread $\Sel_i$ can also pass through its $\rd(y_{e'}, 0)$ operations and execute upto $\wt(x_i, 0)$. Again this phase ends with $k$ preemptions. 
+
 
 %the $\rd(s,1)$ operation present in block $v_1$, then $\Sel_2$ upto $\rd(s_1)$ in block $v_2$, and so on until $\Sel_k$ upto $\rd(s, 1)$ of block $v_k$. There are $2k$ preemptions so far.
 %\item Execute $\Sel_1$ upto $\wt(x_1, 0)$ of block $v_1$. All edges incident on $v_1$ now have a preceding $\wt(y_e, 1)$. Since we started with an independent set, none of these edges are incident on $v_2, \dots, v_k$. Similarly, we can execute $\Sel_2$ upto $\wt(x_2, 0)$, followed by $\Sel_3$, until we finish with $\Sel_k$ upto $\wt(x_k, 0)$. The fact that we started with an independent set allows to parallely execute all the blocks corresponding to $v_1, \dots, v_k$. In this phase, there are $k$ more preemptions.

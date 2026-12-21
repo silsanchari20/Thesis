@@ -1,11 +1,16 @@
 The general VSC problem as given in chapter~\ref{prelim} was first studied in \cite{Gibbons} to test if shared memory multiprocessors provide a sequentially consistent memory. The problem is in general hard even with restrictions such as bounded threads, bounded variables or just one writer. Later Qadeer and Musuvathi \cite{DBLP:conf/pldi/MusuvathiQ07} showed that most  concurrency bugs can manifest within a few number of  preemptions. Also, bounding preemption decreases the state space exploration significantly. So a naural question is what happens to the complexity of the VSC-problem when number of  preemptions is fixed?
 We study how the complexity varies across \onewriter{}, \twowriter{} and \threewriter{} programs and discuss the proofs of all the relevant theorems introduced in Chapter~\ref{prelim}.
 
+
+\textcolor{blue}{Once again I find the above text to be repetitive. Musuvathi Qadeer need not be mentioned here. You may actually start from the next paragraph. You do not need a separate section. I don't think you need a subsection too. No need for any sections/subsections in this chapter.}
 \section{VSC under fixed preemptions}\label{VSCp}
 
 Recall the VSC$^\pp$-problem from last chapter: given a concurrent program $\program$ and a fixed constant $\pp$, is there an interleaving of $\program$ containing at most $\pp$ preemptions which is sequentially consistent? 
 
 The complexity for VSC$^\pp$ is polynomial for $\onewriter$ programs as given in the next section. The following sections show the hardness results for \twowriter{} and \threewriter{} programs.
+
+\textcolor{blue}{Notice that the above text is inconsistent with this chapter.}
+
 
 \subsection{Results for Single Writer}
 
@@ -13,13 +18,17 @@ We intend to prove the following theorem.
 \begin{theorem}\label{th:onewriter} \vscp  admits a polynomial-time solution for \onewriter\ programs.  
 \end{theorem}
 
+\textcolor{blue}{The same theorem cannot have different numbers. You should state it once and then use the same number again. I think you can use package "restatable" or something of that kind so that the number is preserved.}
+
 For the rest of this section, fix a \onewriter\ program $\program$ with $k$ threads having a total of $n$ events across all threads, 
 and a constant $\pp \geq 0$. Here is an overview of our algorithm. 
 \begin{description}
 \item[Step 1.] Guess a set $\points$ of at most $\pi$ events.
 \item[Step 2.] Decide whether there exists an SC interleaving of $\program$ where the preemptions occur exactly after the events in $\points$.
 \end{description}
-Step 1 can be done in $\mathcal{O}(n^{\pp})$.  For Step 2, we present an algorithm that has complexity $\mathcal{O}(n^3 \cdot k^2 \cdot \pp \cdot \pp!)$.  Hence, the overall complexity  comes to $\mathcal{O}(n^{\pp + 3} \cdot k^2 \cdot \pp \cdot \pp!)$. Since $\pi$ is fixed, we get a polynomial-time algorithm for the \vscp\ problem for \onewriter\ programs. We now present Step 2 of our algorithm with examples.  
+Step 1 can be done in $\mathcal{O}(n^{\pp})$. \textcolor{blue}{Is this correct? Since it is at most $\pp$, we will need $n^1 + n^2 + \cdots + n^\pp = n^{\pp+1}$ no?}  For Step 2, we present an algorithm that has complexity $\mathcal{O}(n^3 \cdot k^2 \cdot \pp \cdot \pp!)$.  Hence, the overall complexity  comes to $\mathcal{O}(n^{\pp + 3} \cdot k^2 \cdot \pp \cdot \pp!)$. Since $\pi$ is fixed, we get a polynomial-time algorithm for the \vscp\ problem for \onewriter\ programs. We now present Step 2 of our algorithm with examples.  
+
+\textcolor{blue}{Figure~\ref{fig:schema-one-writer} does not seem to be referred to in the text. Since it is appearing in this page, I would expect some discussion about the figure and its reference.}
 
  \begin{figure}[t]
  \centering
@@ -74,7 +83,7 @@ We denote the thread $\thread_i$ partitioned into blocks as $\thread_i^\points$.
 where each block $b^i_j$ is a contiguous sequence of events of $\thread_i$ ending in a preeemption point, as explained above. We call $\thread^\points_i$ as a \emph{block-thread}, and the set of block-threads $\thread^\points_1, \thread^\points_2, \dots, \thread^\points_k$ a \emph{block-program}, which we denote by $\program^\points$.
 
 \begin{example}\label{eg:block-program}
-In Figure~\ref{fig-onewriter-example} if $\points_1=\{(1:w(x,1)), (2:r(x,2))\}$ be the preemption points, then the block-program w.r.t. $\points_1$ would look as follows: 
+In Figure~\ref{fig-onewriter-example} if $\points_1=\{(1:w(x,1)), (2:r(x,2))\}$ are the preemption points, then the block-program w.r.t. $\points_1$ would look as follows: 
 \begin{alignat*}{2}
     \thread^{\points_1}_1 &=b^1_1\cdot b_2^1 &&=(1:w(x,1)) ~\cdot~ (1:w(x,2))(1:r(y,1))\\
      \thread^{\points_1}_2 
@@ -94,13 +103,14 @@ Finally, for the set $\points_3=\emptyset$, $\thread^{\points_3}_1{=} b^1_1 {=} 
 $\thread^{\points_3}_2{=} b^2_1 {=} \thread_2$ and $\thread^{\points_3}_3{=} b^3_1 {=} \thread_3$ consist of a single block each.
 \end{example}
 
-A better illustration is given in right side of Figure~\ref{fig:example-algo} 
+A better illustration is given in right side of Figure~\ref{fig:example-algo}. \textcolor{blue}{The illustration seems to be on a different program than the above example no? It is a bit misleading when you say a ``better illustration". It seems like you are still talking about the above example. I was expecting it when I read it. You will need to add some other text here.}
+
 \subsubsection*{Sequential Consistency for Block Programs} We extrapolate the notion of sequential consistency in a natural way to the obtained block-program. A partial interleaving $\sigma^\points$ of $\program^\points$ is sequentially consistent if the partial interleaving $\sigma$ of the original program $\program$ obtained by expanding each block of $\sigma^\points$ into the contiguous sequence of events that it represents, is sequentially consistent. 
 
 \begin{example}\label{eg:sc-for-block-programs}
 Consider the program in Figure~\ref{fig-onewriter-example}. Let us call it $\program$. Then if we choose the set of preemption points $\points_1$ as in Example~\ref{eg:block-program}, $\sigma^{\points_1}=b^1_1\cdot b^3_1 \cdot b_1^2\cdot b_2^1\cdot b_2^2 $ is an interleaving for the block-program $\program^{\points_1}$. Note that this is not sequentially consistent as the last write on $x$ before $\rd(x,2)$ in $\sigma^{\points_1}$ is $\wt(x,1)$, which conflicts with $\rd(x,2)$. 
  Hence $\rd(x,2)$ has no write to read from.  
-An example of a sequentially consistent interleaving of blocks from $\program^{\points_2}$ is: $\sigma^{\points_2}=b_1^1\cdot b_1^3\cdot b_2^1\cdot b_1^2\cdot b_3^1$.
+An example of a sequentially consistent interleaving of blocks from $\program^{\points_2}$ is: $\sigma^{\points_2}=b_1^1\cdot b_1^3\cdot b_2^1\cdot b_1^2\cdot b_3^1$. \textcolor{blue}{Illustrating the two interleavings within an ``align'' environment would be better. This way we don't need to work it out again or go back to the example. In the paper we did not have space to do these things, but in thesis you can elaborate it.}
 \end{example}
 
 
@@ -257,7 +267,7 @@ Recall that each thread has been divided into $c_i + 1$ blocks. A naive solution
 This only gives a complexity bounded by $(\pp + k)!$ which is not polynomial-time  when $\pp$ is the only fixed parameter.
 Therefore, we propose a different procedure. 
 
-\paragraph*{Dividing the block program into inner blocks and outer blocks.} Suppose $\program^{\points}$ is a block-program defined on the set of preemption points $\points$. We call the last block of any thread in $\program^{\points}$ as outer block and all other non-last blocks as inner blocks. In Figure~\ref{fig:example-algo}, all the violet blocks are inner blocks while the green blocks are outer blocks. As each inner block ends with a preemption point in $\points$, there are total $\pp$ inner blocks. Then the total number of outer blocks is $k$. We then  do a pre-processing that would add some ordering among the outer blocks of $\program^{\points}$ and discard the chosen set of preemptions $\points$ immediately if a cycle is found. 
+\paragraph*{Dividing the block program into inner blocks and outer blocks.} Suppose $\program^{\points}$ is a block-program defined on the set of preemption points $\points$. We call the last block of any thread in $\program^{\points}$ as an \emph{outer block} and all other non-last blocks as \emph{inner blocks}. In Figure~\ref{fig:example-algo}, all the violet blocks are inner blocks while the green blocks are outer blocks. As each inner block ends with a preemption point in $\points$, there are totally $\pp$ inner blocks. The total number of outer blocks is $k$. We then  do a pre-processing that would add some ordering among the outer blocks of $\program^{\points}$ and discard the chosen set of preemptions $\points$ immediately if a cycle is found. 
 
 
 
@@ -284,7 +294,7 @@ After the conflict analysis returns no cycle for the conflict graph $G^{\program
 ^{\points}}$, in Step 2.3 we choose a permutation $p$ of the inner blocks. On each of these $\pp!$ permutations we now call Algorithm~\ref{pseudocode:vscp-interleaving}. This is the final step which returns an SC interleaving of the blocks of $\program^{\points}$. For this section $\program$ refers to $\program^{\points}$ and $G$ refers to $G{\program
 ^{\points}}$. We omit the superscript of the notations.
 
-
+\textcolor{blue}{I am not happy with this pseudocode. It would be good to write a pseudocode without test variables. It can be some English text. I also did not understand it properly when I read it first time. I did not realize that $b_1, \dots, b_\pp$ are inner blocks. Maybe we could denote inner blocks as $\iota_1, \dots, \iota_\pp$ and outer blocks as $o_1, \dots, o_k$? Secondly, I had trouble understanding ``conficts''. We could use the edge notation: something like $b \to b_j$ or $b_j \to b$. Thirdly, since $\sigma$ is a permutation, the set notation $\{b_1, \dots, b_\pp\}$ is confusing.}
 
 \begin{algorithm}[h]
 \caption{Module to obtain an $\scmm$-consistent block interleaving from a given block program $\program$}\label{pseudocode:vscp-interleaving}
@@ -341,7 +351,13 @@ After the conflict analysis returns no cycle for the conflict graph $G^{\program
 
 Algorithm~\ref{pseudocode:vscp-interleaving} describes Step 2.4 of the polynomial time algorithm for \vscp. The input is a block-program of a single writer system  divided into inner and outer blocks, a permutation of the inner blocks $\sigma$ and a conflict graph $G$ on the outer blocks. Recall that outer blocks are the last blocks of each block sequence. It takes a linearization $G'$ of $G$ and uses it to place the outer blocks in their correct position in $\sigma$ so that the resulting interleaving is $\scmm$-consistent. 
 
+\textcolor{blue}{Whenever you refer to an algorithm or a lemma: (1) do not put "The algorithm 1", (2) Capitalize the first letter, Algorithm 1 and not algorithm 1.}
+
 Description: The algorithm~\ref{pseudocode:vscp-interleaving} chooses a linearization $G'$ of $G$. For each position between the consecutive inner block in $\sigma$, beginning from the left to $b_1$, the algorithm places all enabled outer blocks such that the conflict order of $G$ is satisfied. Note that any outer  block $b$ is enabled at some position only if (1) all blocks above it in its thread are already in sigma before the currently considered position (2) if the last block before the current position is $b'$ and the prefix of $\sigma$ upto $b'$ is $\sigma'$, then $\sigma'\cdot b$ should be $\scmm$-consistent. The variable $b'$ captures the last position in $\sigma$ where a block has been inserted. Moreover, $b$ should not conflict any inner block of $\sigma$ at any later position. This is captured by the condition of the \emph{If} statement in line~\ref{if-conflict}. At the end of the outer for-loop, if no more outer blocks remain to be inserted in $\sigma$, and the resulting interleaving $\sigma$ is $\scmm$-consistent, return 1.
+
+\textcolor{blue}{The above discussion is not helpful. Both the algorithm and its description should be refined.}
+
+\textcolor{blue}{Place the next paragraph within an example environment.}
 
 Continuing with our running example $\program_1$ in Figure~\ref{fig:example-algo-final-step}, at position $0$, none of the outer blocks is enabled: the outer block in $\thread_1$ requires a writing source, and the outer blocks in the other threads cannot be scheduled unless earlier blocks in the program order are completed. So we move to position $1$. At position $1$, the outer block $\wt(x, 3)$ of $\thread_3$ is enabled since the inner block $\wt(x,1).\wt(x,2)$ of $\thread_3$ 
 appears already.  However, we cannot place it at position 1 for two reasons: firstly, it conflicts the inner block $\rd(x, 2)$ that appears in front of position 3 to the right; and secondly there is an outer $\rd(x,2)$ block which needs to appear before $\wt(x, 3)$ according to the ordering induced by the conflict. Therefore, we do not place it at position $1$ and move on to position $2$. At position $2$, the enabled outer blocks are $\wt(y, 2)$ and $\wt(x, 3)$. We place $\wt(y, 2)$ and not $\wt(x, 3)$ for the same reasons as above. Once $\wt(y, 2)$ is placed, the outer block $\rd(y, 2)$ is also enabled. We place it and move on to position $3$. Here, both $\wt(x, 3)$ and the outer block $\rd(x, 2)$ are enabled. Based on the conflict ordering, we place $\rd(x, 2)$ followed by $\wt(x, 3)$. 
@@ -351,10 +367,12 @@ Thus, at each position in a given permutation of inner blocks,
  
 \noindent{\bf{A final check}.} If some outer blocks cannot be placed, we conclude that an SC interleaving is not possible for the chosen permutation of the inner blocks. Otherwise, all outer blocks have been placed. Still, we need to do a final check to ensure SC. This is because, we had chosen an arbitrary permutation of inner blocks. There could be reads in inner blocks with no writing source, even after the placement of outer blocks; and secondly there could be reads in inner blocks which contradict later reads in an inner block, even after the outer blocks are all placed. If the interleaving satisfies SC, we are done. Else, we move to another permutation of inner blocks, until we exhaust all of them.
 
+\textcolor{blue}{ Whenever we place an outer block, we check whether the prefix is SC. If we do this, then once all outer blocks are placed, we know that the prefix upto the last outer block is SC. However there could be inner blocks after the last outer block which could contain reads without a source. Therefore we need to do the final check. This aspect has not come out clearly in the above paragraph. I feel we should also incorporate this final check within the algorithm.}
+
 
 Complexity: Finding a linearization of $G$ requires $O(k^2)$ time. Note that the for-loop in line~\ref{for-loop-outer} runs $\mathcal{O}(\pp)$ times while testing the while loop condition takes $\mathcal{O}(n)$ time units. The inner for-loop takes no more than $\mathcal{O}(n)$ time to run. Any other statements inside the while-loop does not take more than $\mathcal{O}(n)$ time. The while-loop can atmost run $k$ times as there are atmost $k$ outer  threads. Thus the total complexity of the procedure is  $\mathcal{O}(\pp nk+k^2)=\mathcal{O}(\pp nk)$ as $k<n$.  
 
-
+\textcolor{blue}{Once again: in statement below, replace ``the algorithm 1'' with ``Algorithm 1''.}
 \begin{theorem}
  A block program $\program$ has an $\scmm$-consistent interleaving of all its blocks if and only if the  algorithm~\ref{pseudocode:vscp-interleaving} returns 1 for some permutation of the inner blocks of $\program$.
 \end{theorem}
@@ -362,10 +380,10 @@ Complexity: Finding a linearization of $G$ requires $O(k^2)$ time. Note that the
 \begin{proof}
 $(\Leftarrow)$ This direction is direct. Whenever the algorithm returns 1 for some permutation of the inner blocks of $\program$, there is an $\scmm$-consistent execution of $\program$. This is because we insert any outer block at some position if and only if it does not conflict any inner block later to that position and it is enabled there. Also any conflict between the outer blocks is respected while the placing the outer blocks. This is supported by the fact that only the earliest enabled block of $G'$, a linearization of the conflict graph $G$, is chosen at each iteration of the while-loop in algorithm~\ref{pseudocode:vscp-interleaving}. Also the last check for $\scmm$-consistency strengthens our claim.
 
- $(\Rightarrow)$ Let $\program$ has an $\scmm$ consistent interleaving $\sigma$  for some permutation of its inner block $p$. We shall show that with $p$ as an input, the algorithm will return 1. Note that there must be no conflicting cycle among the outer blocks or else $\prog$ wouldn't have any $\scmm$-consistent execution. Let us define a few auxiliary notions. 
+ $(\Rightarrow)$ Let $\program$ has an $\scmm$ consistent interleaving $\sigma$  for some permutation of its inner block $p$. \textcolor{blue}{It is not clear what $p$ is. Perhaps here it would be better to say $\iota_1 \iota_2 \dots \iota_{\pp}$?.} We shall show that with $p$ as an input, the algorithm will return 1. Note that there must be no conflicting cycle among the outer blocks or else $\prog$ wouldn't have any $\scmm$-consistent execution. Let us define a few auxiliary notions. 
  
  Let $P=\{b_1,b_2,\cdots,b_{\pp}\}$ be a permutations of the $\pp$ inner blocks of $\program$. $\thread_P$ be the set of all $\scmm$-consistent interleavings of $\program$ with order of inner blocks $p$. 
- Let $\sigma_1,\sigma_2\in S_P$. We say $\sigma^b$ is a prefix of $\sigma$ upto block $b$. Then we say $\sigma_1<\sigma_2$ if $\sigma_1^{b}$ has equal or more number of blocks than $\sigma_2^{b}$ for all blocks $b$ in $p$. Then there exists an interleaving $\sigma'$ such that $\sigma'<\sigma$ for all $\sigma\in S_P$. We call such an interleaving a `nice' interleaving. We shall show that a nice interleaving can be generated by our algorithm. 
+ Let $\sigma_1,\sigma_2\in S_P$. \textcolor{blue}{What is $S_P$?} We say $\sigma^b$ is a prefix of $\sigma$ upto block $b$. Then we say $\sigma_1<\sigma_2$ if $\sigma_1^{b}$ has equal or more number of blocks than $\sigma_2^{b}$ for all blocks $b$ in $p$. Then there exists an interleaving $\sigma'$ such that $\sigma'<\sigma$ for all $\sigma\in S_P$. We call such an interleaving a `nice' interleaving. We shall show that a nice interleaving can be generated by our algorithm. \textcolor{blue}{I am afraid the definition of ``niceness'' has not come out properly.}
 
  Let $R$ be the set of all interleavings obtained from our algorithm on $p$. 
 Let $b$ be the first block of $\sigma$. If $b$ is an inner block, the prefix of $\sigma$ upto $b$ matches all interleavings of $\sigma$. Else if $b$ is an outer block, $b$ must be enabled at the first iteration of the while-loop in algorithm~\ref{pseudocode:vscp-interleaving}. As $b$ is an outer block, it must not conflict any $inner$ block of $p$ or else it would have been not placed as the first block in $\sigma$. Note that this could be said only because we are dealing with $\onewriter$. For multiple writers there would be more outer blocks that can conflict some inner blocks on the same variable as $b$. Thus $b$'s place would not be determined. 
@@ -374,10 +392,12 @@ Let $\sigma^b$ be the longest prefix that matches some interleaving in $R$. Sure
 
 On the other hand if $b'$ is an outer block, (1) $\sigma^b.b'$ must be $\scmm$-consistent (2) $b'$ cannot conflict any block not in $\sigma^b$. Our algorithm then is free to choose $b'$ after $\sigma^b$. Hence $\sigma^b.b'$ must be the prefix of some interleaving in $R$. By induction, our claim follows.
 \end{proof}
+
+\textcolor{blue}{I would like to discuss this proof on board first.}
  
 \subsubsection*{Why the conflict analysis does not work for inner blocks and \twowriter\ programs?}
 
-Let us once again consider the $\program_1$ example from Figure~\ref{fig:example-algo}. There $\rd(x,2)$ is in conflict with $\wt(x,3)$. If $\wt(x, 3)$ is not an outer block, it may still be possible to have an interleaving where $\wt(x,3)$ appears before $\rd(x,2)$ as long as there is a later block below $\wt(x,3)$ with a matching $\wt(x,2)$. So, there is no forced order. A similar phenomenon happens for \twowriter\ systems too. We cannot force an order between two blocks just because there is conflict in the read and write. This leads to a blow-up in the permutations. Infact the next chapter indicates that VSC$^\pp$-problem is $\np$-Complete for programs with multiple writers even with $\pp = 0$. This exemplifies the crucial advantage of the conflict analysis in \onewriter\ systems.
+Let us once again consider the $\program_1$ example from Figure~\ref{fig:example-algo}. There $\rd(x,2)$ is in conflict with $\wt(x,3)$. If $\wt(x, 3)$ is not an outer block, it may still be possible to have an interleaving where $\wt(x,3)$ appears before $\rd(x,2)$ as long as there is a later block below $\wt(x,3)$ with a matching $\wt(x,2)$. So, there is no forced order. A similar phenomenon happens for \twowriter\ systems too. We cannot force an order between two blocks just because there is conflict in the read and write. This leads to a blow-up in the permutations. In fact the next chapter indicates that VSC$^\pp$-problem is $\np$-Complete for programs with multiple writers even with $\pp = 0$. This exemplifies the crucial advantage of the conflict analysis in \onewriter\ systems.
 
 
   

@@ -240,11 +240,11 @@ architectures.
 
 \section{Sequential Consistency}
 
-The model has been first proposed by \cite{Lamport78}. Under  sequentially consistent memory any write or read operations  involving the memory is immediately visible to all the processes of the program. Also, the execution of events in a thread sequence respects the program order ($\po$).
-Any partial interleaving $\sigma$ is \emph{sequentially consistent} (SC) if for every $\rd(x, d)$ operation appearing in $\sigma$, there is a preceding $\wt(x, d)$ in $\sigma$ with no other writes conflicting with $\rd(x, d)$ in between. Alternatively, in any interleaving, each read observes the value of the last write (in this interleaving) made to the memory location.  
+This model has been first proposed by \cite{Lamport78}. Under  sequentially consistent memory any write or read operations  involving the memory is immediately visible to all the processes of the program. Also, the execution of events in a thread sequence respects the program order ($\po$).
+Formally, we say that a partial interleaving $\sigma$ is \emph{sequentially consistent} (SC) if for every $\rd(x, d)$ operation appearing in $\sigma$, there is a preceding $\wt(x, d)$ in $\sigma$ with no other writes conflicting with $\rd(x, d)$ in between. Alternatively, in any interleaving, each read observes the value of the last write (in this interleaving) made to the memory location.  
 
 \paragraph*{Verifying Sequential Consistency} Any memory model is  implemented via hardware or software protocols. As the correctness of concurrent  programs depends on the chosen memory model, a faithful implementation of memory models is essential. 
- Gibbons and Korach~\cite{Gibbons} in  \emph{testing shared memories},  presents a way to test whether an observed execution of a multi-threaded program \emph{is consistent with} the (rules of the) underlying memory model. The work by Gibbons and Korach is on SC. 
+ Gibbons and Korach~\cite{Gibbons}, in their work on \emph{testing shared memories},  present a way to test whether an observed execution of a multi-threaded program \emph{is consistent with} the (rules of the) underlying memory model. The work by Gibbons and Korach is on SC. 
 Let us recall the probem of verifying sequential consistency (VSC) as given in \cite{Gibbons}
 
 \begin{center}
@@ -266,11 +266,13 @@ Let us recall the probem of verifying sequential consistency (VSC) as given in \
 
 The set of sequences $\thread_1, \dots, \thread_k$ forms our observed execution. A ``Yes'' answer to the question above indicates that the observed execution admits an SC behaviour, while a ``No'' answer shows the memory implementation can violate sequential consistency.
 
-Gibbons and Korach~\cite{Gibbons} established that the VSC problem is $\NP$-complete. It seems exhaustively exploring all exponentially many possible interleavings is unavoidable. Naturally one might try to find some tractable fragmant of the VSC-problem by bounding other parameters of the program like threads or variables. But the problem still remained hard (see Table 1 of [\cite{Gibbons}]).
+Gibbons and Korach~\cite{Gibbons} established that the VSC problem is $\NP$-complete. Therefore, the brute-force procedure that exhaustively explores all the exponentially many possible interleavings is potentially unavoidable. Naturally one might try to find some tractable fragment of the VSC-problem by bounding other parameters of the program like threads or variables. But the problem still remained hard (see Table 1 of [\cite{Gibbons}]).
 
-In Part A of this thesis we have studied the problem by restricting the number of preemtions to be allowed in an interleaving. A preemption occurs when the control switches from one  process to another process without completely executing  the former process. The following definition would make the concept clear. 
+In Part A of this thesis we have studied the problem by restricting the number of \emph{preemptions} that can be allowed in an interleaving. A preemption occurs when the control switches from one  process to another process without completely executing  the former process. The following definition would make the concept clear. 
 
 \noindent{\bf{Preemptions}} Take a concurrent program $\prog = (\thread_1, \dots, \thread_k)$. Let $\sigma = a_1 a_2 \dots a_m$, with each $a_j \in \eventset$, be a partial interleaving of $\prog$. We say that a \emph{preemption} occurs at position $j \in \{1, \dots, m-1\}$ if $a_j$ and $a_{j+1}$ belong to different threads, and $a_j$ is not the last event of its thread. For $\pp \in \nats$, we say that $\sigma$ has $\pp$ preemptions if there are exactly $\pi$ positions in $\sigma$ where preemptions occur. Figure~\ref{fig-onewriter-example} shows some examples.
+
+\textcolor{blue}{I think the notion of preemptions should be put into a definition environment. Secondly, we should add a remark why preemptions and context-switches are different.}
 
 \begin{figure}[h]
    \def\ystep{0.5}
@@ -320,13 +322,13 @@ In Part A of this thesis we have studied the problem by restricting the number o
      
 \end{figure}
 
-But why shall we bound preemptions?
+But why do we bound preemptions?
 
-Empirical evidence showed that several bugs in multithreaded programs can be caught with very
-few preemptions  \cite{QadeerMusuvati}\cite{DBLP:conf/tacas/QadeerR05}   which has resulted in the study of DPOR methods geared
+Empirical evidence has shown that several bugs in multithreaded programs can be caught with very
+few preemptions  \cite{QadeerMusuvati}\cite{DBLP:conf/tacas/QadeerR05}. This observation has in turn resulted in the study of DPOR methods geared
 towards finding interleavings with bounded preemptions \cite{Viktor-Buster-23}.  
 
-With this motivation let us define the following variation of VSC-problem $\pi$.
+With this motivation behind us, we define the following variation of VSC-problem $\pi$.
 
  
 
@@ -399,14 +401,21 @@ satisfy $k' \leq g(k),$ for some computable function $g$ depending only on $k$. 
 parameter values. Furthermore, the reduction must run in time $f(k)\cdot |I|^{O(1)},$ where $f$ is a computable function depending only on the parameter $k$, and $|I|$ denotes the size of the input instance.
 The exponent hidden in $O(1)$ is a constant independent of $k$. Additionally, the parameter of the resulting instance must satisfy $ k' \leq g(k),$ where $g$ is a computable function depending only on $k$. Note that standard polynomial-time reductions require the reduction to run in polynomial time in the input size and do not necessarily impose any restriction on how the parameter changes. 
 
+\textcolor{blue}{The text seems to be repeating in the above paragraph.}
+
 We shall use such reductions multiple times in this thesis to establish conditional lower bound for different versions of the consistency testing problem. 
 
 \smallskip
 
 The proofs of all the theorem stated in this chapter constitute of Part A of this thesis.
-Part B shall deal with the VSC problem through the lense of weak memory model which deviate from stringent SC behaviour and allow re-ordering of memory operations to enhance performance. This would lead to more possible interleavings of a concurrent program as was allowed under $\scmm$.
+Part B shall deal with the VSC problem through the lens of weak memory models which deviate from stringent SC behaviour and allow re-ordering of memory operations to enhance performance. This would lead to more possible interleavings of a concurrent program as was allowed under $\scmm$.
 
 We particularly care about C-11  memory models in this thesis and shall formally define all the axioms along with the C-11 variant of the problem later in Part B. 
 
 
+\textcolor{blue}{Overall comments: In your talk you had examples of interleavings, SC behaviours, and also examples of interleavings with few preemptions. Especially examples of yes and no instances of the VSC-$\pi$ problem were present in your talk. I think you can structure this chapter around these examples. Currently, it reads a bit dry with definitions after definitions. I would suggest to first dump all the examples that you had in your talk as figures and then develop text, intuitions and definitions around it. There is also a lot of repetitive text talking about Part A of the thesis again and again.}
+
+\textcolor{blue}{Secondly, we need to think where the Contributions will appear - would they come in the Introduction or here? One option is to merge the Introduction and Preliminaries chapters into a single elaborate chapter. We can do this because there are not much technical preliminaries needed for SC.}
+
+\textcolor{blue}{Thirdly: if at all we require preliminaries, then it would be on parameterized complexity. There is some text above, but an example (vertex cover or independent set or something that is relevant to us) would help. Secondly since we use W[1] hardness we need to talk about it in the preliminaries on parameterized complexity. If the preliminaries on concurrent programs come in the Introduction, the preliminaries chapter could deal solely on parameterized complexity.}
 
